@@ -119,6 +119,7 @@ function makeGuess(choice) {
   (choice === "higher" && rightVal >= leftVal) ||
   (choice === "lower" && rightVal <= leftVal);
 
+  rollNumber(rightVal,() => {
   if (won) {
     rightPanel.classList.add("flash-win");
     score++;
@@ -146,6 +147,7 @@ function makeGuess(choice) {
     showEndModal(false);
   }, 1100);
 }
+});
 }
 
 function buildPosterWall() {
@@ -183,6 +185,23 @@ function backToMenu() {
   startBestEl.textContent = getSavedBest(currentMode);
   startModal.classList.remove("hidden");
 }
+
+function rollNumber(target, callback) {
+  let step = 0;
+  const steps=18;
+  const timer = setInterval(()=> {
+    step++;
+    const current=(target/steps)*step;
+    rightValEl.textContent=formatValue(currentMode, current);
+
+    if (step>= steps) {
+      clearInterval(timer);
+      rightValEl.textContent=formatValue(currentMode, target);
+      callback();
+    }
+  }, 28);
+}
+
 startBestEl.textContent=getSavedBest(currentMode);
 buildPosterWall();
 
