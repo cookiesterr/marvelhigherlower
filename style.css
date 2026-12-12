@@ -322,6 +322,83 @@ body {
   color: #f4f4f5;
 }
 
+.gameover-screen {
+  position: fixed;
+  inset:0;
+  z-index: 50;
+  background: rgba(11,11,12,0.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.go-inner {
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+}
+
+.go-kicker {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  color: #ef4444;
+  margin-bottom: 12px;
+}
+
+.go-kicker.victory {
+  color: #08bf7c; 
+}
+
+.go-big-score {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(6rem, 16vw, 9.5rem);
+  line-height: 0.85;
+  color: #f4f4f5;
+}
+
+.go-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22rem;
+  color: #71717a;
+  margin-top: 6px;
+  margin-bottom: 24px;
+}
+
+.go-reason {
+  font-size: 0.98rem;
+  color: #a1a1aa;
+  line-height: 1.5;
+  margin-bottom: 36px;
+  padding-top: 20px;
+  border-top: 1px solid #27272a;
+}
+
+.go-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.text-link-btn {
+  background: none;
+  border: none;
+  color: #71717a;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.text-link-btn:hover {
+  color: #f4f4f5;
+}
+
 @media (max-width: 768px) {
   .split arena {flex-direction: column;}
   .left-panel {border-right: none; border-bottom: 1px solid #27272a;}

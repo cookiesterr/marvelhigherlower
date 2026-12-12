@@ -22,6 +22,11 @@ const startModal = document.getElementById("start-modal");
 const posterWall = document.getElementById("poster-wall");
 const startBestEl = document.getElementById("start-best");
 
+const gameOverModal = document.getElementById("gameover-modal");
+const modalTitleEl = document.getElementById("modal-title");
+const modalMsgEl = document.getElementById("gameover-msg");
+const finalScoreEl = document.getElementById("final-score");
+
 let currentMode = "BOX OFFICE";
 let pool = [];
 let totalTitles = 0;
@@ -71,6 +76,10 @@ function initGame() {
   locked = true;
   score = 0;
   scoreEl.textContent="0";
+  gameOverModal.classList.add("hidden");
+
+  bestScore=getSavedBest(currentMode);
+  highScoreEl.textContent=bestScore;
 
   pool = shuffle(MCU_DATA.filter((m) => m.stats[currentMode] !== null));
   totalTitles = pool.length;
@@ -80,6 +89,19 @@ function initGame() {
 
   renderRound();
   locked=false;
+}
+
+function showEndModal(isVictory) {
+  finalScoreEl.textContent=score;
+
+  if (isVictory) {
+    modalTitleEl.textContent = "ANOTHER VICTORY FOR DOOM!";
+    modalTitleEl.classList.add("victory");
+  }else {
+    modalTitleEl.textContent = "STREAK OVER!";
+    modalTitleEl.classList.remove("victory");
+  }
+  gameOverModal.classList.remove("hidden");
 }
 
 function makeGuess(choice) {
@@ -105,11 +127,12 @@ function makeGuess(choice) {
     if (score>bestScore) {
       bestScore=score;
       highScoreEl.textContent =bestScore;
+      saveBest(currentMode, bestScore);
     }
 
     setTimeout(() => {
     if (pool.length === 0) {
-      initGame();
+      showEndModal(true);
       return;
     }
     leftMovie = rightMovie;
@@ -120,7 +143,7 @@ function makeGuess(choice) {
   } else {
   rightPanel.classList.add("flash-loss");
   setTimeout(()=> {
-    initGame();
+    showEndModal(false);
   }, 1100);
 }
 }
@@ -139,6 +162,7 @@ function selectMode(btn) {
   document.querySelectorAll(".mode-tab").forEach((tab)=>tab.classList.remove("active"));
   btn.classList.add("active");
   currentMode=btn.dataset.mode;
+  startBestEl.textContent=getSavedBest(currentMode);
 }
 
 function startGame() {
@@ -146,5 +170,19 @@ function startGame() {
   initGame();
 }
 
+function getSavedBest(mode) {
+  return Number(localStorage.getItem("mcu_best_"+mode)) || 0;
+}
+
+function saveBest(mode,val) {
+  localStorage.setItem("mcu_best_"+mode,val);
+}
+
+function backToMenu() {
+  gameOverModal.classList.add("hidden");
+  startBestEl.textContent = getSavedBest(currentMode);
+  startModal.classList.remove("hidden");
+}
+startBestEl.textContent=getSavedBest(currentMode);
 buildPosterWall();
 

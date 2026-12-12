@@ -69,6 +69,21 @@
     <div class="record-line">MODE BEST: <span id="start-best">0</span></div>
   </div>
 </div>
+
+<div id="gameover-modal" class="gameover-screen hidden">
+  <div class="go-inner">
+    <div class="go-kicker" id="modal-title">STREAK OVER!</div>
+    <div class="go-big-score" id="final-score">0</div>
+    <div class="go-label">STREAK</div>
+    <p id="gameover-msg" class="go-reason"></p>
+
+    <div class="go-actions">
+      <button class="raw-play-btn" onclick="initGame()">PLAY AGAIN</button>
+      <button class="text-link-btn" onclick="backToMenu()">BACK TO MENU</button>
+    </div>
+  </div>
+</div>
+
 <script src = "movies.js"></script>
 <script src = "script.js"></script>
 </body>
