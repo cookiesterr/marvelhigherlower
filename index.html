@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MARVEL HIGHER LOWER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top-hud">
+    <span class="hud-label">MODE: <strong id="stat-name">BOX OFFICE</strong></span>
+    <span class="hud-label">CLEARED: <strong id="progress-count">0/0</strong></span>
+  </header>
+
+  <main class="split-arena">
+    <div class="vs-diamond"></div>
+
+    <section class="panel left-panel">
+      <div id="left-bg" class="panel-bg"></div>
+      <div class="panel-content">
+        <img id="left-img" class="poster-card" src="" alt="">
+        <h2 id="left-name" class="movie-title"></h2>
+        <p class="sub-label"><span id="left-stat-label">BOX OFFICE</span></p>
+        <div id="left-val" class="big-stat">$0</div>
+      </div>
+    </section>
+
+    <section class="panel right-panel">
+      <div id="right-bg" class="panel-bg"></div>
+      <div class="panel-content">
+        <img id="right-img" class="poster-card" src="" alt="">
+        <h2 id="right-name" class="movie-title"></h2>
+        <p class="sub-label"><span id="right-stat-label">BOX OFFICE</span></p>
+
+        <div id="action-menu" class="btn-stack">
+          <button class="guess-btn" onclick="makeGuess('higher')">HIGHER</button>
+          <button class="guess-btn" onclick="makeGuess('lower')">LOWER</button>
+        </div>
+
+        <div id="right-readout" class="big-stat hidden">
+          <span id="right-val">$0</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="corner-stat bottom-left">HIGH SCORE: <span id="high-score">0</span></div>
+  <div class="corner-stat bottom-right">STREAK: <span id="score">0</span></div>
+
+
+
+</body>
+</html>
