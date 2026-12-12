@@ -18,6 +18,7 @@ Higher or Lower, but for Marvel Movies & TV Shows!. Choose between higher or low
 - Uses the OMDb API to pull data about movies - IMDb rating, Rotten Tomatoes rating, Box Office Collection.
 - Saves your best streak locally.
 - 3 Different Modes.
+- The Movie posters in the background of the Home Screen change every time you reload!
 ---
 
 ## Screenshots
