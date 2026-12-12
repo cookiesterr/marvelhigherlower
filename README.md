@@ -1,4 +1,4 @@
-# Pokémon Higher Lower
+# Marvel Higher Lower
 
 Higher or Lower, but for Marvel Movies & TV Shows!. Choose between higher or lower comparing the two choices on different categories such as their IMDb rating, Rotten Tomatoes Rating and Box Office Collection. Try to get all the choices correct to defeat the game.
 **[Play Live](https://cookiesterr.github.io/marvelhigherlower/)**
@@ -49,5 +49,5 @@ AI was used to troubleshoot and debug this website and figuring out markdown in 
 
 ## Intellectual Property Disclaimer
 This is a **non-commercial fan project** created strictly for educational and portfolio purposes.
-- **Pokémon**, the Marvel logo, movie posters, etc. are trademarks and copyrights of **Marvel Entertainment, LLC**
+- The Marvel logo, movie posters, etc. are trademarks and copyrights of **Marvel Entertainment, LLC**
 - Sound effects belong to their respective creators on **Pixabay**.
