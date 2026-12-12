@@ -18,6 +18,10 @@ const rightValEl=document.getElementById("right-val");
 const actionMenu=document.getElementById("action-menu");
 const rightReadout=document.getElementById("right-readout");
 
+const startModal = document.getElementById("start-modal");
+const posterWall = document.getElementById("poster-wall");
+const startBestEl = document.getElementById("start-best");
+
 let currentMode = "BOX OFFICE";
 let pool = [];
 let totalTitles = 0;
@@ -121,4 +125,26 @@ function makeGuess(choice) {
 }
 }
 
-initGame();
+function buildPosterWall() {
+  const posters =shuffle(MCU_DATA.filter((m)=> m.poster)).slice(0,18);
+  posters.forEach((movie)=> {
+    const img=document.createElement("img");
+    img.src=movie.poster;
+    img.alt="";
+    posterWall.appendChild(img);
+  });
+}
+
+function selectMode(btn) {
+  document.querySelectorAll(".mode-tab").forEach((tab)=>tab.classList.remove("active"));
+  btn.classList.add("active");
+  currentMode=btn.dataset.mode;
+}
+
+function startGame() {
+  startModal.classList.add("hidden");
+  initGame();
+}
+
+buildPosterWall();
+

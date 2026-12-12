@@ -51,6 +51,24 @@
   <div class="corner-stat bottom-left">HIGH SCORE: <span id="high-score">0</span></div>
   <div class="corner-stat bottom-right">STREAK: <span id="score">0</span></div>
 
+<div id="start-modal" class="start-screen">
+  <div class="poster-wall" id="poster-wall"></div>
+  <div class="vignette"></div>
+
+  <div class="hero-content">
+    <div class="tag-line">MARVEL STUDIOS</div>
+    <h1 class="hero-title">HIGHER<br><span>LOWER</span></h1>
+
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-mode="BOX OFFICE" onclick = "selectMode(this)">BOX OFFICE</button>
+      <button class="mode-tab" data-mode="IMDB RATING" onclick="selectMode(this)">IMDb RATING</button>
+      <button class="mode-tab" data-mode="ROTTEN TOMATOES" onclick="selectMode(this)">ROTTEN TOMATOES</button>
+    </div>
+
+    <button class="raw-play-btn" onclick="startGame()">PLAY</button>
+    <div class="record-line">MODE BEST: <span id="start-best">0</span></div>
+  </div>
+</div>
 <script src = "movies.js"></script>
 <script src = "script.js"></script>
 </body>

@@ -201,6 +201,127 @@ body {
 .bottom-left {left : 28px;}
 .bottom-right {right: 28px;}
 
+.start-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #0b0b0c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.poster-wall {
+  position: absolute;
+  inset: -15%;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+  transform: rotate(-8deg) scale(1.1);
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.poster-wall img{
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  filter: grayscale(45%)contrast(1.15);
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(11, 11, 12, 0.4) 0%, #0b0b0c 85%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 24px;
+}
+
+.tag-line {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #a1a1aa;
+  margin-bottom: 14px;
+}
+
+.hero-title {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(4.5rem, 11vw, 8.5rem);
+  line-height: 0.88;
+  letter-spacing: 3px;
+  color: #f4f4f5;
+  margin-bottom: 28px;
+}
+
+.hero-title span {
+  color: #08bf7c;
+}
+
+.mode-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.mode-tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #71717a;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  padding-bottom: 6px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.mode-tab:hover,
+.mode-tab.active {
+  color: #ffff;
+  border-bottom-color: #08bf7c;
+}
+
+.raw-play-btn {
+  background: #f4f4f5;
+  color: #0b0b0c;
+  border: none;
+  border-radius: 2px;
+  padding: 15px 58px;
+  font-family: "Bebas Neue",sans-serif;
+  font-size: 1.75rem;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.raw-play-btn:hover {
+  background: #08bf7c;
+  transform: scale(1.03);
+}
+
+.record-line {
+  margin-top: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15rem;
+  color: #71717a;
+}
+
+.record-line span {
+  color: #f4f4f5;
+}
+
 @media (max-width: 768px) {
   .split arena {flex-direction: column;}
   .left-panel {border-right: none; border-bottom: 1px solid #27272a;}
@@ -208,4 +329,11 @@ body {
   .movie-title {font-size: 1.15rem;}
   .big-stat {font-size: 2.2rem;}
   .big-stack {flex-direction: row; width: auto;}
+  .poster-wall {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .mode-tabs {
+    flex-direction: column;
+    width: 100%;
+  }
 }
