@@ -9,12 +9,12 @@ const leftBgEl=document.getElementById("left-bg");
 const leftLabelEl=document.getElementById("left-stat-label");
 const leftValEl=document.getElementById("left-val");
 
-const rightPanel=document.getElementById(".right-panel");
+const rightPanel=document.querySelector(".right-panel");
 const rightNameEl=document.getElementById("right-name");
 const rightImgEl=document.getElementById("right-img");
 const rightBgEl=document.getElementById("right-bg");
 const rightLabelEl=document.getElementById("right-stat-label");
-const rightValEl=document.getElementById("right=val");
+const rightValEl=document.getElementById("right-val");
 const actionMenu=document.getElementById("action-menu");
 const rightReadout=document.getElementById("right-readout");
 
@@ -55,12 +55,12 @@ function renderRound() {
 
   rightNameEl.textContent=`${rightMovie.title} (${rightMovie.year})`;
   rightImgEl.src=rightMovie.poster;
-  rightBgEl.style.backgroungImage = `url(${rightMovie.poster})`;
+  rightBgEl.style.backgroundImage = `url(${rightMovie.poster})`;
   rightLabelEl.textContent=currentMode;
 
   rightPanel.classList.remove("flash-win", "flash-loss");
   actionMenu.classList.remove("hidden");
-  rightReadout.classList.remove("hidden");
+  rightReadout.classList.add("hidden");
 }
 
 function initGame() {
@@ -75,7 +75,7 @@ function initGame() {
   rightMovie = pool.pop();
 
   renderRound();
-  locked=true;
+  locked=false;
 }
 
 function makeGuess(choice) {
