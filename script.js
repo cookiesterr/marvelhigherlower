@@ -202,6 +202,13 @@ function rollNumber(target, callback) {
   }, 28);
 }
 
+const clickSound = new Audio("BUTTONCLICK.mp3");
+
+document.addEventListener("click", (e)=> {
+  if (e.target.closest("button")) {
+    clickSound.currentTime=0;
+    clickSound.play();
+  }
+});
 startBestEl.textContent=getSavedBest(currentMode);
 buildPosterWall();
-
