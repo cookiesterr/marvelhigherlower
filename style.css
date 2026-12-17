@@ -14,7 +14,7 @@ body {
   font-family: "Inter", sans-serif;
   height: 100vh;
   overflow: hidden;
-  user-select:none;
+  user-select: none;
 }
 
 .hidden {
@@ -37,7 +37,7 @@ body {
 .hud-label {
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing:0.14em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #71717a;
 }
@@ -47,29 +47,29 @@ body {
 }
 
 .split-arena {
-  display:flex;
+  display: flex;
   width: 100vw;
   height: 100vh;
-  position:relative;
+  position: relative;
 }
 
 .panel {
   flex: 1;
   position: relative;
   display: flex;
-  align-items:center;
+  align-items: center;
   justify-content: center;
   padding: 24px;
-  transition:background-color 0.25s ease;
+  transition: background-color 0.25s ease;
 }
 
-.left-panel{
+.left-panel {
   background: #0b0b0c;
   border-right: 1px solid #27272a;
 }
 
 .right-panel {
-  background:#101012;
+  background: #101012;
 }
 
 .right-panel.flash-win {
@@ -179,7 +179,10 @@ body {
   padding: 13px 20px;
   border-radius: 2px;
   cursor: pointer;
-  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease,
+    border-color 0.12s ease;
 }
 
 .guess-btn:hover {
@@ -202,8 +205,12 @@ body {
   color: #f4f4f5;
 }
 
-.bottom-left {left : 28px;}
-.bottom-right {right: 28px;}
+.bottom-left {
+  left: 28px;
+}
+.bottom-right {
+  right: 28px;
+}
 
 .start-screen {
   position: fixed;
@@ -227,17 +234,21 @@ body {
   pointer-events: none;
 }
 
-.poster-wall img{
+.poster-wall img {
   width: 100%;
   aspect-ratio: 2/3;
   object-fit: cover;
-  filter: grayscale(45%)contrast(1.15);
+  filter: grayscale(45%) contrast(1.15);
 }
 
 .vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, rgba(11, 11, 12, 0.4) 0%, #0b0b0c 85%);
+  background: radial-gradient(
+    circle at center,
+    rgba(11, 11, 12, 0.4) 0%,
+    #0b0b0c 85%
+  );
   pointer-events: none;
 }
 
@@ -287,7 +298,9 @@ body {
   letter-spacing: 0.14em;
   padding-bottom: 6px;
   cursor: pointer;
-  transition: color 0.15s, border-color 0.15s;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
 }
 
 .mode-tab:hover,
@@ -306,7 +319,9 @@ body {
   font-size: 1.75rem;
   letter-spacing: 3px;
   cursor: pointer;
-  transition: background 0.15s, transform 0.1s;
+  transition:
+    background 0.15s,
+    transform 0.1s;
 }
 
 .raw-play-btn:hover {
@@ -328,9 +343,9 @@ body {
 
 .gameover-screen {
   position: fixed;
-  inset:0;
+  inset: 0;
   z-index: 50;
-  background: rgba(11,11,12,0.96);
+  background: rgba(11, 11, 12, 0.96);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -352,7 +367,7 @@ body {
 }
 
 .go-kicker.victory {
-  color: #08bf7c; 
+  color: #08bf7c;
 }
 
 .go-big-score {
@@ -404,12 +419,28 @@ body {
 }
 
 @media (max-width: 768px) {
-  .split arena {flex-direction: column;}
-  .left-panel {border-right: none; border-bottom: 1px solid #27272a;}
-  .poster-card {width: 120px; height: 178px; margin-bottom: 12px;}
-  .movie-title {font-size: 1.15rem;}
-  .big-stat {font-size: 2.2rem;}
-  .big-stack {flex-direction: row; width: auto;}
+  .split arena {
+    flex-direction: column;
+  }
+  .left-panel {
+    border-right: none;
+    border-bottom: 1px solid #27272a;
+  }
+  .poster-card {
+    width: 120px;
+    height: 178px;
+    margin-bottom: 12px;
+  }
+  .movie-title {
+    font-size: 1.15rem;
+  }
+  .big-stat {
+    font-size: 2.2rem;
+  }
+  .big-stack {
+    flex-direction: row;
+    width: auto;
+  }
   .poster-wall {
     grid-template-columns: repeat(4, 1fr);
   }

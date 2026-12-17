@@ -1,90 +1,124 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MARVEL HIGHER LOWER</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Bungee&family=Inter:wght@400;600;800&family=Syne:wght@800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MARVEL HIGHER LOWER</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=Bungee&family=Inter:wght@400;600;800&family=Syne:wght@800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top-hud">
+      <span class="hud-label"
+        >MODE: <strong id="stat-name">BOX OFFICE</strong></span
+      >
+      <span class="hud-label"
+        >CLEARED: <strong id="progress-count">0/0</strong></span
+      >
+    </header>
 
-  <header class="top-hud">
-    <span class="hud-label">MODE: <strong id="stat-name">BOX OFFICE</strong></span>
-    <span class="hud-label">CLEARED: <strong id="progress-count">0/0</strong></span>
-  </header>
+    <main class="split-arena">
+      <div class="vs-diamond"></div>
 
-  <main class="split-arena">
-    <div class="vs-diamond"></div>
-
-    <section class="panel left-panel">
-      <div id="left-bg" class="panel-bg"></div>
-      <div class="panel-content">
-        <img id="left-img" class="poster-card" src="" alt="">
-        <h2 id="left-name" class="movie-title"></h2>
-        <p class="sub-label"><span id="left-stat-label">BOX OFFICE</span></p>
-        <div id="left-val" class="big-stat">$0</div>
-      </div>
-    </section>
-
-    <section class="panel right-panel">
-      <div id="right-bg" class="panel-bg"></div>
-      <div class="panel-content">
-        <img id="right-img" class="poster-card" src="" alt="">
-        <h2 id="right-name" class="movie-title"></h2>
-        <p class="sub-label"><span id="right-stat-label">BOX OFFICE</span></p>
-
-        <div id="action-menu" class="btn-stack">
-          <button class="guess-btn" onclick="makeGuess('higher')">HIGHER</button>
-          <button class="guess-btn" onclick="makeGuess('lower')">LOWER</button>
+      <section class="panel left-panel">
+        <div id="left-bg" class="panel-bg"></div>
+        <div class="panel-content">
+          <img id="left-img" class="poster-card" src="" alt="" />
+          <h2 id="left-name" class="movie-title"></h2>
+          <p class="sub-label"><span id="left-stat-label">BOX OFFICE</span></p>
+          <div id="left-val" class="big-stat">$0</div>
         </div>
+      </section>
 
-        <div id="right-readout" class="big-stat hidden">
-          <span id="right-val">$0</span>
+      <section class="panel right-panel">
+        <div id="right-bg" class="panel-bg"></div>
+        <div class="panel-content">
+          <img id="right-img" class="poster-card" src="" alt="" />
+          <h2 id="right-name" class="movie-title"></h2>
+          <p class="sub-label"><span id="right-stat-label">BOX OFFICE</span></p>
+
+          <div id="action-menu" class="btn-stack">
+            <button class="guess-btn" onclick="makeGuess('higher')">
+              HIGHER
+            </button>
+            <button class="guess-btn" onclick="makeGuess('lower')">
+              LOWER
+            </button>
+          </div>
+
+          <div id="right-readout" class="big-stat hidden">
+            <span id="right-val">$0</span>
+          </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
 
-  <div class="corner-stat bottom-left">HIGH SCORE: <span id="high-score">0</span></div>
-  <div class="corner-stat bottom-right">STREAK: <span id="score">0</span></div>
-
-<div id="start-modal" class="start-screen">
-  <div class="poster-wall" id="poster-wall"></div>
-  <div class="vignette"></div>
-
-  <div class="hero-content">
-    <img src="marvellogo.png" alt="Marvel Studios" class="marvel-logo">
-    <h1 class="hero-title">HIGHER<br><span>LOWER</span></h1>
-
-    <div class="mode-tabs">
-      <button class="mode-tab active" data-mode="BOX OFFICE" onclick = "selectMode(this)">BOX OFFICE</button>
-      <button class="mode-tab" data-mode="IMDB RATING" onclick="selectMode(this)">IMDb RATING</button>
-      <button class="mode-tab" data-mode="ROTTEN TOMATOES" onclick="selectMode(this)">ROTTEN TOMATOES</button>
+    <div class="corner-stat bottom-left">
+      HIGH SCORE: <span id="high-score">0</span>
+    </div>
+    <div class="corner-stat bottom-right">
+      STREAK: <span id="score">0</span>
     </div>
 
-    <button class="raw-play-btn" onclick="startGame()">PLAY</button>
-    <div class="record-line">MODE BEST: <span id="start-best">0</span></div>
-  </div>
-</div>
+    <div id="start-modal" class="start-screen">
+      <div class="poster-wall" id="poster-wall"></div>
+      <div class="vignette"></div>
 
-<div id="gameover-modal" class="gameover-screen hidden">
-  <div class="go-inner">
-    <div class="go-kicker" id="modal-title">STREAK OVER!</div>
-    <div class="go-big-score" id="final-score">0</div>
-    <div class="go-label">STREAK</div>
-    <p id="gameover-msg" class="go-reason"></p>
+      <div class="hero-content">
+        <img src="marvellogo.png" alt="Marvel Studios" class="marvel-logo" />
+        <h1 class="hero-title">HIGHER<br /><span>LOWER</span></h1>
 
-    <div class="go-actions">
-      <button class="raw-play-btn" onclick="initGame()">PLAY AGAIN</button>
-      <button class="text-link-btn" onclick="backToMenu()">BACK TO MENU</button>
+        <div class="mode-tabs">
+          <button
+            class="mode-tab active"
+            data-mode="BOX OFFICE"
+            onclick="selectMode(this)"
+          >
+            BOX OFFICE
+          </button>
+          <button
+            class="mode-tab"
+            data-mode="IMDB RATING"
+            onclick="selectMode(this)"
+          >
+            IMDb RATING
+          </button>
+          <button
+            class="mode-tab"
+            data-mode="ROTTEN TOMATOES"
+            onclick="selectMode(this)"
+          >
+            ROTTEN TOMATOES
+          </button>
+        </div>
+
+        <button class="raw-play-btn" onclick="startGame()">PLAY</button>
+        <div class="record-line">MODE BEST: <span id="start-best">0</span></div>
+      </div>
     </div>
-  </div>
-</div>
 
-<script src = "movies.js"></script>
-<script src = "script.js"></script>
-</body>
+    <div id="gameover-modal" class="gameover-screen hidden">
+      <div class="go-inner">
+        <div class="go-kicker" id="modal-title">STREAK OVER!</div>
+        <div class="go-big-score" id="final-score">0</div>
+        <div class="go-label">STREAK</div>
+        <p id="gameover-msg" class="go-reason"></p>
+
+        <div class="go-actions">
+          <button class="raw-play-btn" onclick="initGame()">PLAY AGAIN</button>
+          <button class="text-link-btn" onclick="backToMenu()">
+            BACK TO MENU
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="movies.js"></script>
+    <script src="script.js"></script>
+  </body>
 </html>
